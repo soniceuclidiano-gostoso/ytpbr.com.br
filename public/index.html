@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <title>PoopersTube</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #0b0924;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            text-align: center;
+        }
+
+        div {
+            color: white;
+        }
+
+        input {
+            height: 40px;
+            width: 300px;
+            max-width: 90vw;
+            background-color: #222;
+            color: white;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        button {
+            background-color: #00039e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #020346;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        #mensagem {
+            color: #ff5555;
+            min-height: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html">
+        <img src="Logo.png" alt="PoopersTube">
+    </a>
+
+    <div>Sua conta.</div>
+
+    <form id="formLogin">
+        <input
+            type="text"
+            id="nick"
+            name="codigo"
+            placeholder="Código de acesso"
+            autocomplete="off"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit" id="entrar">Entrar</button>
+    </form>
+
+    <div id="mensagem"></div>
+
+    <a href="gerar.html">
+        <button type="button">Gerar código</button>
+    </a>
+
+    <script>
+        const form = document.getElementById('formLogin');
+        const input = document.getElementById('nick');
+        const botao = document.getElementById('entrar');
+        const mensagem = document.getElementById('mensagem');
+
+        form.addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            const codigo = input.value.trim().toUpperCase();
+
+            if (!codigo) {
+                mensagem.textContent = 'Digite seu código de acesso!';
+                return;
+            }
+
+            botao.disabled = true;
+            botao.textContent = 'Entrando...';
+            mensagem.textContent = '';
+
+            try {
+                const resposta = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ codigo: codigo })
+                });
+
+                const dados = await resposta.json();
+
+                if (resposta.ok && dados.sucesso) {
+                    window.location.href = '/home.html';
+                } else {
+                    mensagem.textContent = dados.erro || 'Código inválido!';
+                }
+
+            } catch (erro) {
+                mensagem.textContent = 'Não foi possível conectar ao servidor.';
+                console.error(erro);
+            }
+
+            botao.disabled = false;
+            botao.textContent = 'Entrar';
+        });
+    </script>
+
+</body>
+</html>
