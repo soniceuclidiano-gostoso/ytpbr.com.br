@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PoopersTube</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #0b0924;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+}
+
+div {
+    color: white;
+}
+
+button {
+    background-color: #00039e;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #020346;
+}
+
+#codigo {
+    background-color: #222;
+    border: 1px solid #555;
+    border-radius: 8px;
+    padding: 15px 25px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    min-width: 300px;
+}
+
+.logo {
+    max-width: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html">
+    <img src="Logo.png" alt="Logo" class="logo">
+</a>
+
+<div>Seu novo código de acesso é:</div>
+
+<div id="codigo">Gerando código...</div>
+
+<button type="button" onclick="baixarCodigo()">Baixar</button>
+
+<a href="index.html">
+    <button type="button">Ok!</button>
+</a>
+
+<script>
+document.body.style.transition = "transform 1s ease";
+document.body.style.transform = "scale(1.05)";
+
+async function gerarCodigo() {
+    const div = document.getElementById('codigo');
+
+    try {
+        const resposta = await fetch('/api/codigos/gerar', {
+            method: 'POST'
+        });
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            throw new Error('Erro ao gerar código');
+        }
+
+        div.textContent = dados.codigo;
+
+    } catch (erro) {
+        div.textContent = 'Erro ao gerar código';
+        console.error(erro);
+    }
+}
+
+function baixarCodigo() {
+    const codigo = document.getElementById('codigo').textContent;
+
+    if (!codigo || codigo === 'Gerando código...' || codigo === 'Erro ao gerar código') {
+        alert('Nenhum código disponível!');
+        return;
+    }
+
+    const arquivo = new Blob([codigo], {
+        type: 'text/plain'
+    });
+
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(arquivo);
+    link.download = 'codigo-de-acesso.txt';
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
+gerarCodigo();
+</script>
+
+</body>
+</html>
