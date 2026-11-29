@@ -1,0 +1,149 @@
+{
+  "nextId": 16,
+  "videos": [
+    {
+      "id": 11,
+      "owner": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "channel": "Sonic Euclidiano",
+      "color": "#b483ba",
+      "title": "me at the zoo 😭✌️",
+      "description": "primeiro vídeo",
+      "video_url": "/uploads/99d0528cf796c41b26a18cf3.mp4",
+      "thumbnail_url": "/uploads/5c5c46de17a5c5ae16bd1f5a.png",
+      "views": 2,
+      "likes": 2,
+      "created_at": 1795866328752
+    },
+    {
+      "id": 15,
+      "owner": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "channel": "Sonic Euclidiano",
+      "color": "#b483ba",
+      "title": "ytpbr - peladoful",
+      "description": "um dos meus melhores poops",
+      "video_url": "/uploads/018392f8a3111df526c783a2.mp4",
+      "thumbnail_url": "/uploads/41ddef8f70777ebb44dd3647.jpg",
+      "views": 1,
+      "likes": 0,
+      "created_at": 1795879999966
+    }
+  ],
+  "comments": [
+    {
+      "id": 12,
+      "video_id": 11,
+      "conta_id": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "author": "Sonic Euclidiano",
+      "body": "primeiro comentário também",
+      "created_at": 1795868652413
+    }
+  ],
+  "accessCodes": [
+    {
+      "id": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "codigo": "F02EAAC6E02C",
+      "usado": true,
+      "created_at": 1795865787952,
+      "nome": "Sonic Euclidiano",
+      "foto": "/uploads/3884f1aa5bd573cbefac5c57.jpg",
+      "arroba": "criador",
+      "color": "#b483ba"
+    },
+    {
+      "id": "6c3f1a6e-45dc-4af7-afaa-1253f59a659f",
+      "codigo": "E5BF0AF16AB1",
+      "usado": false,
+      "created_at": 1795868234696,
+      "nome": "6e76nw846v",
+      "foto": null,
+      "arroba": "cmmkzhcz",
+      "color": "#2374ec"
+    },
+    {
+      "id": "c142f281-cd82-402f-bfce-8337ca3601a7",
+      "codigo": "DEC80AC74130",
+      "usado": true,
+      "created_at": 1795878467344,
+      "nome": "ojt0py2w3y",
+      "foto": null,
+      "arroba": "ah0p7r6v",
+      "color": "#3c440b"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "e5c40c3f0dc1d655b6358d6272a2186579a1ced4bfd19692eaa13d91c32e23bd",
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "expires": 1796470591490
+    },
+    {
+      "id": "a9225037f3b00b76c1d8d6dd519b5df20573335356c09fa4eb2bdb697cc7950a",
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "expires": 1796473040360
+    },
+    {
+      "id": "ca0965690925554c0d5bb12d3368e2a07f70b4815edd6cfae643d30f556b191d",
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "expires": 1796473599036
+    },
+    {
+      "id": "d139cf44a6ad32536ddad99a9d7f85b676bf486553f9a95ee536199005404399",
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "expires": 1796474039080
+    },
+    {
+      "id": "194d750c95de52e533e9fba2d8305e05ee171e1c518f52b8a61371255ca21ef6",
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "expires": 1796483680756
+    }
+  ],
+  "videoViews": [
+    {
+      "videoId": 11,
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0"
+    },
+    {
+      "videoId": 11,
+      "contaId": "c142f281-cd82-402f-bfce-8337ca3601a7"
+    },
+    {
+      "videoId": 15,
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0"
+    }
+  ],
+  "videoLikes": [
+    {
+      "videoId": 11,
+      "contaId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0"
+    },
+    {
+      "videoId": 11,
+      "contaId": "c142f281-cd82-402f-bfce-8337ca3601a7"
+    }
+  ],
+  "subscriptions": [
+    {
+      "canalId": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "contaId": "c142f281-cd82-402f-bfce-8337ca3601a7",
+      "created_at": 1795878535577
+    }
+  ],
+  "messages": [
+    {
+      "id": 13,
+      "from": "c142f281-cd82-402f-bfce-8337ca3601a7",
+      "to": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "body": "opa",
+      "created_at": 1795878571738,
+      "read": true
+    },
+    {
+      "id": 14,
+      "from": "a3565dcf-53e9-44f2-aa0b-ecc7d5e9eed0",
+      "to": "c142f281-cd82-402f-bfce-8337ca3601a7",
+      "body": "vai tomar no cu",
+      "created_at": 1795878892033,
+      "read": false
+    }
+  ]
+}
